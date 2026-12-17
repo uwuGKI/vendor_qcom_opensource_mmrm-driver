@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0
+
+load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "mmrm_headers",
+    srcs = glob(["include/**/*.h"], allow_empty = True),
+)
+
+kernel_module(
+    name = "mmrm_modules",
+    srcs = glob(["Kbuild", "Makefile", "driver/**/*.c", "driver/**/*.h", "include/**/*.h"], allow_empty = True) + [
+        "//vendor/qcom/opensource/platform-drivers:kalama_compat_sources",
+        "//vendor/qcom/opensource/platform-drivers:shared_compat_sources",
+    ],
+    outs = ["msm-mmrm.ko"],
+    kernel_build = "//device/oneplus/aston:aston_kernel",
+    makefile = ["Makefile"],
+    deps = [
+        "//vendor/qcom/opensource/platform-drivers:clk-qcom",
+        "//vendor/qcom/opensource/platform-drivers:qcom_rpmh",
+        "//vendor/qcom/opensource/platform-drivers:platform_modules",
+    ],
+)
